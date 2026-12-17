@@ -1,0 +1,9 @@
+.cx-ui{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.3rem 0 .6rem;font-family:var(--sans);font-size:.88rem}
+.cx-in{flex:1 1 14rem;min-width:0;font:.9rem/1.3 var(--mono);padding:.36rem .5rem;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink)}
+.cx-in:focus{outline:2px solid var(--green);outline-offset:-1px}
+.cx-choices{flex:1 1 100%;display:flex;flex-direction:column;gap:.25rem}
+.cx-choice{display:flex;gap:.45rem;align-items:baseline;cursor:pointer}
+.cx-hide{display:none}
+.cx-res{font-weight:600} .cx-ok{color:var(--green)} .cx-bad{color:var(--red)}
+.xl-btn{font:500 .8rem/1.2 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:.38rem .6rem;cursor:pointer;touch-action:manipulation}
+@media print{.cx-ui{display:none}.cx-hide{display:block}}

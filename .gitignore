@@ -1,0 +1,4 @@
+node_modules/
+__pycache__/
+# fixtures made from your own workbooks stay local
+test/fixtures/

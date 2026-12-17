@@ -1,0 +1,364 @@
+/* BEGIN BOOK-CSS 3.2 */
+/* =====================================================================
+   Study books · shared stylesheet · BOOK-CSS 3.2
+   Source: _system/design/book.css. Inline it into every book's <style>, between
+   the comments  BEGIN BOOK-CSS 3.x  and  END BOOK-CSS. Change the design only here,
+   then refresh every book. Components and markup: _system/design/README.md;
+   everything together: _system/design/sample-v3.html.
+   Colour scheme: <html lang="sk" data-pal="emerald">. A box pointing to another book
+   takes that book's scheme: <div class="box ob" data-pal="teal">.
+   ===================================================================== */
+
+/* ---------- 1. Colour schemes: one line per scheme (palette.py makes a new line; give each subject its own) ----------
+   --a-l accent · --as-l strong (cover, table heads) · --at-l tint · --aln-l line   (light mode)
+   --a-d … the same for dark mode · --deco decoration on the cover                      */
+[data-pal="teal"]{--a-l:#0B6C78;--as-l:#085059;--at-l:#EBF3F4;--aln-l:#B6D3D6;--a-d:#29A1B0;--as-d:#095660;--at-d:#172830;--aln-d:#1C4C55;--deco:#EFA43A} /* teal */
+[data-pal="indigo"]{--a-l:#4A3FB0;--as-l:#372F82;--at-l:#F1F0F9;--aln-l:#C9C5E7;--a-d:#918AD5;--as-d:#3B328D;--at-d:#232634;--aln-d:#444364;--deco:#EFA43A} /* indigo */
+[data-pal="emerald"]{--a-l:#0A7552;--as-l:#07573D;--at-l:#EBF4F1;--aln-l:#B5D6CB;--a-d:#27A57C;--as-d:#085E42;--at-d:#162929;--aln-d:#1B4E42;--deco:#EFA43A} /* emerald */
+[data-pal="royal"]{--a-l:#1F56B0;--as-l:#174082;--at-l:#EDF1F9;--aln-l:#BCCCE7;--a-d:#6491DB;--as-d:#19458D;--at-d:#1E2735;--aln-d:#324666;--deco:#EFA43A} /* royal */
+[data-pal="terracotta"]{--a-l:#B04A2C;--as-l:#823721;--at-l:#F9F1EE;--aln-l:#E7C9C0;--a-d:#D6785C;--as-d:#8D3B23;--at-d:#2B2425;--aln-d:#5E3C36;--deco:#2BA39C} /* terracotta */
+[data-pal="plum"]{--a-l:#8B3A8B;--as-l:#672B67;--at-l:#F6EFF6;--aln-l:#DCC4DC;--a-d:#C971C9;--as-d:#6F2E6F;--at-d:#2A2333;--aln-d:#593A5F;--deco:#EFA43A} /* plum */
+[data-pal="olive"]{--a-l:#5E6A1E;--as-l:#464E16;--at-l:#F2F3ED;--aln-l:#CFD2BB;--a-d:#889A2B;--as-d:#4B5518;--at-d:#222820;--aln-d:#404923;--deco:#EFA43A} /* olive */
+[data-pal="navy"]{--a-l:#22427E;--as-l:#19315D;--at-l:#EDF0F5;--aln-l:#BDC6D8;--a-d:#6C91D7;--as-d:#1B3565;--at-d:#1F2734;--aln-d:#354664;--deco:#EFA43A} /* navy */
+[data-pal="orange"]{--a-l:#B35409;--as-l:#843E07;--at-l:#F9F1EB;--aln-l:#E8CCB5;--a-d:#D17E3C;--as-d:#8F4307;--at-d:#2B2422;--aln-d:#5C3F29;--deco:#2BA39C} /* orange */
+[data-pal="forest"]{--a-l:#2E6A2E;--as-l:#224E22;--at-l:#EEF3EE;--aln-l:#C0D2C0;--a-d:#3FA63F;--as-d:#255525;--at-d:#192922;--aln-d:#244E2B;--deco:#EFA43A} /* forest */
+[data-pal="steel"]{--a-l:#0B6A8C;--as-l:#084E68;--at-l:#EBF3F6;--aln-l:#B6D2DC;--a-d:#2E9DC5;--as-d:#095570;--at-d:#172832;--aln-d:#1E4B5D;--deco:#EFA43A} /* steel */
+[data-pal="darkplum"]{--a-l:#6E2C66;--as-l:#51214B;--at-l:#F3EEF3;--aln-l:#D3C0D1;--a-d:#CA73BF;--as-d:#582352;--at-d:#2A2331;--aln-d:#593B5B;--deco:#EFA43A} /* darkplum */
+[data-pal="crimson"]{--a-l:#A61E3C;--as-l:#7B162C;--at-l:#F8EDEF;--aln-l:#E4BBC4;--a-d:#DE7088;--as-d:#851830;--at-d:#2C232B;--aln-d:#613946;--deco:#2BA39C} /* crimson */
+[data-pal="graphite"]{--a-l:#3E4C5E;--as-l:#2E3846;--at-l:#F0F1F2;--aln-l:#C5C9CF;--a-d:#8093AB;--as-d:#323D4B;--at-d:#21272F;--aln-d:#3D4754;--deco:#EFA43A} /* graphite */
+
+/* ---------- 2. Tokens: light mode, dark mode ---------- */
+:root{
+  --font:Calibri,Carlito,"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:Consolas,"Cascadia Mono",ui-monospace,Menlo,monospace;
+  --gut:clamp(1rem,4vw,2rem);
+  --measure:40rem;                                   /* text column: about 70-75 characters */
+  --wide:min(66rem,calc(100vw - 2rem));             /* tables, Excel sheets, glossary */
+  --paper:#FFFFFF; --card:#FFFFFF; --soft:#F4F5F7; --soft2:#E9ECF0;
+  --ink:#1C2026; --ink2:#39404A; --muted:#5F6773; --rule:#DCDFE4;
+  --link:#1F5FBF; --link-hover:#15488F;
+  --warn:#8F5500; --warn-tint:#FDF4E3; --warn-line:#E8B85E;
+  --note:#7A5A00; --note-tint:#FFF5D6;
+  --y1:#4C5294; --y1-tint:#F1F2F8;
+  --ex-tint:#FAF8F3;
+  --ok:#1E7B3A; --bad:#B3261E;
+  --given:#1F4FA0; --ans:#FFF2CC; --sel:#DCE8FB;
+  --code-bg:#F5F6F8; --echo-bg:#11161C; --echo-ink:#E3E8EF;
+  color-scheme:light;
+}
+[data-pal]{--accent:var(--a-l);--solid:var(--a-l);--accent-strong:var(--as-l);--accent-tint:var(--at-l);--accent-line:var(--aln-l)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#14181E; --card:#1A1F27; --soft:#20262F; --soft2:#29303A;
+    --ink:#E6E9EE; --ink2:#C9CED6; --muted:#A0A8B4; --rule:#2F3641;
+    --link:#8AB4F8; --link-hover:#B3CEFB;
+    --warn:#E3A853; --warn-tint:#2A2316; --warn-line:#7A5A26;
+    --note:#E5C66D; --note-tint:#2C2816;
+    --y1:#AEB2E6; --y1-tint:#1F2131;
+    --ex-tint:#1D2027;
+    --ok:#62C987; --bad:#F08A82;
+    --given:#8AB4F8; --ans:#3B341D; --sel:#22324A;
+    --code-bg:#1D232B; --echo-bg:#0B0F13; --echo-ink:#E3E8EF;
+    color-scheme:dark;
+  }
+  :root:not([data-theme="light"]) [data-pal],:root[data-pal]:not([data-theme="light"]){
+    --accent:var(--a-d);--accent-strong:var(--as-d);--accent-tint:var(--at-d);--accent-line:var(--aln-d)}
+}
+:root[data-theme="dark"]{
+  --paper:#14181E; --card:#1A1F27; --soft:#20262F; --soft2:#29303A;
+  --ink:#E6E9EE; --ink2:#C9CED6; --muted:#A0A8B4; --rule:#2F3641;
+  --link:#8AB4F8; --link-hover:#B3CEFB;
+  --warn:#E3A853; --warn-tint:#2A2316; --warn-line:#7A5A26;
+  --note:#E5C66D; --note-tint:#2C2816;
+  --y1:#AEB2E6; --y1-tint:#1F2131;
+  --ex-tint:#1D2027;
+  --ok:#62C987; --bad:#F08A82;
+  --given:#8AB4F8; --ans:#3B341D; --sel:#22324A;
+  --code-bg:#1D232B; --echo-bg:#0B0F13; --echo-ink:#E3E8EF;
+  color-scheme:dark;
+}
+:root[data-theme="dark"] [data-pal],:root[data-theme="dark"][data-pal]{
+  --accent:var(--a-d);--accent-strong:var(--as-d);--accent-tint:var(--at-d);--accent-line:var(--aln-d)}
+
+/* old token names, still used by xlsim.css and codex.css */
+:root{--sans:var(--font);--serif:var(--font);--green:var(--accent);--green-bg:var(--accent-tint);--blue:var(--given);--blue-bg:var(--sel);
+      --amber:var(--warn);--amber-bg:var(--ans);--violet:var(--accent);--violet-bg:var(--accent-tint);--red:var(--bad)}
+
+/* ---------- 3. Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:.8rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{max-width:calc(var(--measure) + 2 * var(--gut));margin:0 auto;padding:0 var(--gut) 3rem}
+p{margin:0 0 .95em;text-wrap:pretty}
+ul,ol{padding-left:1.35rem;margin:0 0 .95em}
+li{margin:.25em 0}
+b,strong{font-weight:700}
+sub,sup{line-height:0}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+h1,h2,h3,h4,h5{font-family:var(--font);color:var(--ink);text-wrap:balance}
+.kicker{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 .35rem}
+.muted{color:var(--muted)}
+.ui{display:inline-block;font-size:.84em;font-weight:700;line-height:1.3;padding:.02em .45em;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;background:var(--card);white-space:nowrap}
+
+/* ---------- 4. Links: just the blue word ---------- */
+a{color:var(--link);text-decoration:none}
+a:hover{color:var(--link-hover);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+a.x{color:var(--link)}
+dfn{font-style:normal;font-weight:700}
+dfn>a{color:inherit}
+dfn>a:hover{color:var(--link)}
+
+/* ---------- 5. Cover (the HEADER block, before <main>) ---------- */
+.cover{position:relative;overflow:hidden;isolation:isolate;background:var(--accent-strong);color:#fff;padding:clamp(2.2rem,6vw,3.6rem) 0 clamp(2rem,5vw,3rem)}
+.cover-in{position:relative;z-index:1;max-width:calc(var(--measure) + 2 * var(--gut));margin:0 auto;padding:0 var(--gut)}
+.cover .kicker{color:rgba(255,255,255,.86);letter-spacing:.18em;margin:0 0 1.5rem}
+.cover h1{font-size:clamp(2.3rem,6.2vw,3.7rem);line-height:1.02;letter-spacing:-.025em;font-weight:700;color:#fff;margin:0 0 .55rem;max-width:15ch}
+.cover .sub{font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:300;line-height:1.3;color:rgba(255,255,255,.93);margin:0 0 1.3rem;max-width:30ch}
+.cover .meta{font-size:.9rem;color:rgba(255,255,255,.86);margin:.15rem 0;max-width:34rem}
+.cover .meta a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:.16em}
+.cover .author{display:inline-block;margin:1.5rem 0 0;padding-top:.45rem;border-top:3px solid var(--deco);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#fff}
+.cover-art{position:absolute;inset:0;z-index:0;pointer-events:none}
+.cover-art svg{position:absolute;right:0;top:0;height:100%;width:auto}
+.cover-art .c1{fill:var(--solid)} .cover-art .c2{fill:var(--deco)} .cover-art .c3{fill:none;stroke:rgba(255,255,255,.88)} .cover-art .c4{fill:var(--deco);opacity:.9}
+.cover::after{content:"";position:absolute;left:0;bottom:2.4rem;width:min(18vw,15rem);height:1.05rem;background:var(--deco)}
+@media (max-width:900px){.cover::after{display:none}}
+@media (max-width:720px){.cover-art{opacity:.5}.cover-art svg{right:-42%}.cover-art .c2,.cover-art .c3{display:none}}
+
+/* ---------- 6. Block headings (About the course, Contents, Dictionary …) ---------- */
+h2{font-size:clamp(1.7rem,4vw,2.05rem);line-height:1.15;letter-spacing:-.012em;font-weight:700;margin:3.2rem 0 1.1rem}
+h2 .kicker{display:block;margin-bottom:.3rem}
+
+/* ---------- 7. Contents ---------- */
+.toc{list-style:none;padding:0;margin:0 0 1.5rem;border-top:1px solid var(--rule)}
+.toc>li{display:grid;grid-template-columns:2.6rem 1fr;column-gap:.8rem;margin:0;padding:.65rem 0 .7rem;border-bottom:1px solid var(--rule)}
+.toc .tn{grid-row:span 2;font-size:1.55rem;font-weight:700;line-height:1.15;color:var(--accent)}
+.toc .tt{font-weight:700;font-size:1.06rem;line-height:1.3}
+.toc .tt a{color:var(--ink)} .toc .tt a:hover{color:var(--link)}
+.toc .ts{font-size:.86rem;color:var(--muted);line-height:1.45}
+.toc .ts a{font-weight:700}
+
+/* ---------- 8. Chapters: banner, opening, parts A B C D, navigation ---------- */
+/* chapter number for the generated numbers: data-n on every part of the chapter, e.g. <section id="A2" class="ch-a" data-n="2"> */
+[data-n="1"]{--n:"1"}[data-n="2"]{--n:"2"}[data-n="3"]{--n:"3"}[data-n="4"]{--n:"4"}[data-n="5"]{--n:"5"}[data-n="6"]{--n:"6"}[data-n="7"]{--n:"7"}[data-n="8"]{--n:"8"}[data-n="9"]{--n:"9"}[data-n="10"]{--n:"10"}[data-n="11"]{--n:"11"}[data-n="12"]{--n:"12"}[data-n="13"]{--n:"13"}[data-n="14"]{--n:"14"}[data-n="15"]{--n:"15"}[data-n="16"]{--n:"16"}[data-n="17"]{--n:"17"}[data-n="18"]{--n:"18"}[data-n="19"]{--n:"19"}[data-n="20"]{--n:"20"}[data-n="21"]{--n:"21"}[data-n="22"]{--n:"22"}[data-n="23"]{--n:"23"}[data-n="24"]{--n:"24"}[data-n="25"]{--n:"25"}[data-n="26"]{--n:"26"}[data-n="27"]{--n:"27"}[data-n="28"]{--n:"28"}[data-n="29"]{--n:"29"}[data-n="30"]{--n:"30"}[data-n="31"]{--n:"31"}[data-n="32"]{--n:"32"}[data-n="33"]{--n:"33"}[data-n="34"]{--n:"34"}[data-n="35"]{--n:"35"}[data-n="36"]{--n:"36"}[data-n="37"]{--n:"37"}[data-n="38"]{--n:"38"}[data-n="39"]{--n:"39"}[data-n="40"]{--n:"40"}
+.ch-a{counter-reset:sec fml;margin-top:3.6rem}
+.ch-b,.ch-c,.ch-d{margin-top:2.6rem}
+.ch-banner{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:clamp(1rem,3vw,2rem);background:var(--solid);color:#fff;
+           border-radius:16px;padding:clamp(1rem,3vw,1.5rem) clamp(1.1rem,3.5vw,2rem);margin:0 0 1rem}
+.ch-num{font-size:clamp(3rem,9vw,4.6rem);font-weight:700;line-height:.9;letter-spacing:-.04em;min-width:1.2ch;text-align:center}
+.ch-kicker{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.88);margin:0 0 .3rem}
+.ch-banner h3{font-size:clamp(1.4rem,3.6vw,1.95rem);line-height:1.15;letter-spacing:-.015em;font-weight:700;color:#fff;margin:0}
+.ch-sub{font-size:.95rem;color:rgba(255,255,255,.88);margin:.35rem 0 0}
+/* opening of a chapter: what it teaches, what you need, its sections (INCH-A n is generated by links.js) */
+.ch-open{background:var(--accent-tint);border-radius:14px;padding:.95rem 1.15rem .45rem;margin:0 0 1.6rem;font-size:.95rem;line-height:1.55}
+.ch-open p{margin:0 0 .6rem}
+.ch-open .ch-lead{font-size:1.04rem}
+.ch-lab{display:inline-block;margin-right:.55rem;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.ch-open .inch a{white-space:nowrap}
+@media (max-width:600px){.ch-open .inch a{white-space:normal}} /* 3.1: long section titles wrap on a phone */
+.part{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .75rem;margin:2.2rem 0 1.1rem}
+.part-badge{flex:none;display:inline-grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:9px;background:var(--solid);color:#fff;font-weight:700;font-size:1.15rem;line-height:1}
+.part-title{font-size:1.6rem;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.part-note{font-size:1rem;color:var(--muted)}
+.part.part-b,.part.part-c,.part.part-d{margin-top:0;padding-top:1.5rem;border-top:3px solid var(--solid)}
+/* the navigation line at the end of every part (NAV-X is generated by links.js) */
+.part-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .9rem;margin:2.4rem 0 0;padding:.45rem 0;
+          border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:.82rem;line-height:1.35;color:var(--muted)}
+.part-nav a{color:var(--muted)} .part-nav a:hover{color:var(--link)}
+.part-nav .nv-prev,.part-nav .nv-next{flex:1 1 9rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.part-nav .nv-next{text-align:right}
+.part-nav .nv-mid{flex:0 0 auto}
+.part-nav .nv-mid a{color:var(--link)}
+
+/* ---------- 9. Headings inside chapters; numbers come from the order ---------- */
+h4{font-size:1.32rem;line-height:1.25;font-weight:700;margin:2.3rem 0 .4rem}
+.ch-a h4{counter-increment:sec}
+.ch-a h4::before{content:var(--n) "." counter(sec);color:var(--accent);margin-right:.55em}
+h5{font-size:1.06rem;font-weight:700;margin:1.5rem 0 .35rem}
+
+/* ---------- 10. Boxes: one style, one meaning ---------- */
+.box{border-radius:14px;padding:.95rem 1.15rem .3rem;margin:1.3rem 0;background:var(--soft)}
+.box-t{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 .45rem;line-height:1.4}
+.box-t .at{text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)}
+/* the quiet source mark for what comes from a friend's seminar notes (instructions v3.1): no box, small grey text */
+.note-src{font-size:.7em;font-weight:400;color:var(--muted);letter-spacing:0;white-space:nowrap;margin-left:.3em}   /* a tiny grey note after text taken from an extra source (e.g. a classmate's notes) */
+.box h5{margin-top:.2rem}
+.box ul,.box ol{margin-bottom:.8em}
+.box.def{background:var(--accent-tint)}
+.box.ex{background:var(--ex-tint);border-left:4px solid var(--solid);border-radius:0 14px 14px 0}
+.box.warn{background:var(--warn-tint)} .box.warn .box-t{color:var(--warn)}
+.box.tip{background:transparent;border:1.5px dashed var(--warn-line)} .box.tip .box-t{color:var(--warn)}
+.box.sum{background:var(--accent-tint)}
+.box.sum>ul,.box.sum>ol{margin-top:.2rem}
+.box.y1{background:var(--y1-tint)} .box.y1 .box-t{color:var(--y1)}
+.box.ob{background:var(--accent-tint);border-left:4px solid var(--solid);border-radius:0 14px 14px 0}
+.box.mine{background:var(--note-tint)} .box.mine .box-t{color:var(--note)}
+
+/* ---------- 11. Formulas (numbered (2.3) from the order) ---------- */
+.formula{position:relative;margin:1.1rem 0 1.2rem;padding:.85rem 4.4rem .85rem 1.2rem;border:1.5px solid var(--accent-line);border-radius:14px;background:var(--card);text-align:center;overflow-x:auto}
+.ch-a .formula,.ch-b .formula,.ch-c .formula{counter-increment:fml}
+.ch-a .formula::after,.ch-b .formula::after,.ch-c .formula::after{content:"(" var(--n) "." counter(fml) ")";position:absolute;right:1rem;top:50%;transform:translateY(-50%);font-size:.86rem;font-weight:700;color:var(--accent)}
+.formula math{font-size:1.18em}
+math[display="block"],.formula math{display:block math}
+.sym{font-size:.92rem;color:var(--ink2);margin:-.35rem 0 1.1rem;padding:0 0 0 1.1rem;list-style:none}
+.sym li{margin:.1rem 0}
+.f-from{font-size:.82rem;color:var(--muted);margin:-.6rem 0 1rem}
+/* a formula the students get on the exam formula sheet: small label in the card; the text is the attribute,
+   e.g. <div class="formula" id="A2-f2" data-vz="on the formula sheet">; .vz = the same mark as a tag (Vzorce table, text) */
+.formula[data-vz]{padding-top:1.6rem}
+.formula[data-vz]::before{content:attr(data-vz);position:absolute;left:1rem;top:.5rem;font-size:.64rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);opacity:.85}
+.vz{display:inline-block;margin:.1em 0 .1em .35em;padding:.05em .45em;border-radius:6px;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-tint);white-space:nowrap;vertical-align:.12em;line-height:1.5}
+.tbl math{font-size:1.12rem;math-style:normal}
+
+/* ---------- 12. Tables ---------- */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0 1.4rem;font-size:.92rem;line-height:1.45}
+table{border-collapse:collapse;width:100%}
+th,td{padding:.5rem .7rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--accent-strong);color:#fff;font-weight:700;border-bottom:0}
+table>tbody:first-child>tr:first-child>th{background:var(--accent-strong);color:#fff;font-weight:700;border-bottom:0} /* old tables without <thead> */
+tbody th{background:var(--soft);font-weight:700;color:var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--ans)}
+caption{caption-side:bottom;text-align:left;color:var(--muted);font-size:.82rem;padding-top:.45rem}
+.tbl.wide,.wide{width:var(--wide);margin-left:calc((100% - var(--wide)) / 2)}
+code{font:.88em/1.4 var(--mono);background:var(--soft);border-radius:5px;padding:.06em .36em;overflow-wrap:anywhere}
+
+/* ---------- 13. Figures ---------- */
+figure{margin:1.4rem 0}
+figure svg{display:block;width:100%;height:auto;max-width:40rem}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:8px}
+figcaption{font-size:.84rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
+svg text{font-family:var(--font)}
+.s-ink{fill:var(--ink)} .s-mut{fill:var(--muted)} .s-rule{stroke:var(--rule)} .s-line{stroke:var(--ink)}
+.f-accent,.f-green,.f-blue{fill:var(--accent)} .f-tint,.f-soft{fill:var(--accent-tint)} .f-card{fill:var(--card)} .f-deco,.f-amber{fill:var(--deco)}
+.f-red{fill:var(--bad)} .f-violet{fill:var(--y1)}
+.st-accent,.st-green,.st-blue{stroke:var(--accent)} .st-mut{stroke:var(--muted)} .st-ink{stroke:var(--ink)} .st-amber{stroke:var(--deco)}
+
+/* ---------- 14. Practice: tasks, solutions, questions ---------- */
+.task{margin:1.9rem 0 1.4rem}
+.task-h{display:flex;align-items:center;gap:.6rem;margin:0 0 .6rem;padding-bottom:.45rem;border-bottom:2px solid var(--accent-line)}
+.task-h .tn,.cx-q .tn{flex:none;display:inline-grid;place-items:center;min-width:2.3rem;height:1.6rem;padding:0 .6rem;border-radius:999px;background:var(--solid);color:#fff;font-weight:700;font-size:.86rem;line-height:1}
+.task-h .tt{flex:1;min-width:0;font-weight:700;font-size:1.08rem;line-height:1.3}
+.task-h .ty{flex:none;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.task-q{margin:0 0 .5rem}
+.task-q>.tn{display:inline-block;margin-right:.5rem;padding:.05rem .55rem;border-radius:999px;background:var(--solid);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.02em}
+.need{font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 .6rem}
+.need b{color:var(--ink2)}
+details{margin:.6rem 0 1rem;padding:0 1rem;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.6rem;margin:0 -1rem;padding:.6rem 1rem;font-weight:700;font-size:.95rem;color:var(--ink2)}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";flex:none;width:.48rem;height:.48rem;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+details[open]{padding-bottom:.35rem}
+details[open]>summary{margin-bottom:.4rem;border-bottom:1px solid var(--rule)}
+.cx{margin:1rem 0;padding:.85rem 1.1rem .3rem;border:1px solid var(--rule);border-radius:14px;background:var(--card)}
+.cx-q{display:flex;align-items:baseline;gap:.6rem;margin:0 0 .5rem;font-weight:600}
+.cx-q .tn{min-width:1.9rem;height:1.5rem;transform:translateY(-.1rem)}
+.cx-tag{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-right:.4rem}
+.cx pre,pre.code{font:.86rem/1.55 var(--mono);background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:.65rem .9rem;margin:.4rem 0 .8rem;overflow-x:auto;white-space:pre}
+pre.code .cm{color:var(--muted)}
+.cx-blank{border-bottom:2px solid var(--accent);padding:0 .6em;color:var(--accent)}
+.cx-opts{margin:.2rem 0 .6rem;list-style:upper-alpha}
+.cx .cx-ok{color:var(--ok)} .cx .cx-bad{color:var(--bad)}
+
+/* parts of a solution: the label, the answer, the interpretation (not boxes) */
+.sol-t{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:1rem 0 .3rem;line-height:1.4}
+.sol-ans{margin:.8rem 0;padding:.55rem .95rem;border-left:4px solid var(--solid);background:var(--accent-tint);border-radius:0 10px 10px 0;font-weight:600}
+.sol-ans p:last-child{margin-bottom:0}
+.interp{margin:.9rem 0 .6rem;padding:.7rem 1rem .15rem;border:1.5px solid var(--accent-line);border-radius:12px;background:var(--card)}
+.interp>.sol-t{margin-top:0}
+
+/* D n · Dictionary: the chapter's dictionary (term | other languages | explanation | where) */
+.dict{width:var(--wide);margin-left:calc((100% - var(--wide)) / 2)}
+.dict table{min-width:44rem}
+.dict td:first-child{font-weight:700;min-width:9rem}
+.dict td:nth-child(3){color:var(--muted)}
+.dict td:last-child{font-size:.86rem}
+tr:target>*{background:var(--sel)}
+
+/* ---------- 15. Programs: clicking (By menu) and commands (By command) ---------- */
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin:.8rem 0 1.1rem}
+.way{border:1px solid var(--rule);border-radius:14px;padding:.85rem 1.05rem .4rem;background:var(--card);min-width:0}
+.way-t{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 .55rem}
+.clicks{list-style:none;counter-reset:klik;padding:0;margin:0 0 .7rem}
+.clicks>li{counter-increment:klik;position:relative;padding-left:2.05rem;margin:.5rem 0;line-height:1.5}
+.clicks>li::before{content:counter(klik);position:absolute;left:0;top:.08rem;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--accent-tint);color:var(--accent);font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.path{font-weight:700;color:var(--ink)}
+.path>span+span::before{content:"›";padding:0 .4em;color:var(--muted);font-weight:400}
+.echo{font:.84rem/1.5 var(--mono);background:var(--echo-bg);color:var(--echo-ink);border-radius:10px;padding:.55rem .85rem;margin:.4rem 0 .8rem;white-space:pre;overflow-x:auto}
+.echo::before{content:"Results";display:block;font:700 .6rem/1.2 var(--font);letter-spacing:.16em;text-transform:uppercase;color:#93A0B0;margin-bottom:.3rem}
+figure.shot img{max-width:min(100%,34rem)}
+
+/* ---------- 16. Excel exercises: one per task, laid out as in the workbook, wider than the text ---------- */
+.sheet-h{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.3rem .6rem;font-size:1.14rem;font-weight:700;margin:2.4rem 0 .35rem;padding-bottom:.3rem;border-bottom:1.5px solid var(--accent-line)}
+.sheet-tab{display:inline-block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);background:var(--accent-tint);
+  border:1.5px solid var(--accent-line);border-bottom:0;border-radius:7px 7px 0 0;padding:.18rem .6rem .14rem;margin-bottom:-.32rem}
+.xl-ex{width:var(--wide);margin:1.6rem 0 1.4rem calc((100% - var(--wide)) / 2);padding:.95rem clamp(.7rem,2vw,1.2rem) .5rem;border:1px solid var(--rule);border-radius:16px;background:var(--card)}
+.xl-head{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .7rem;margin:0 0 .55rem;font-size:1.02rem;font-weight:700}
+.xl-head .muted{font-weight:400}
+.xl-tag{display:inline-block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--solid);border-radius:999px;padding:.18rem .6rem}
+.xl-intro{font-size:.95rem;margin:0 0 .6rem}
+.xl-tasks{font-size:.88rem;color:var(--ink2);margin:0 0 .6rem;padding-left:1.2rem}
+.xl-static{overflow:auto;max-height:70vh;border:1px solid var(--rule);border-radius:10px}
+.xl-static table{font-size:.84rem;width:auto;min-width:100%}
+.xl-static th,.xl-static td{white-space:nowrap;padding:.3rem .5rem}
+.xl-tbl thead th{background:var(--soft2);color:var(--muted);font-weight:600;text-align:center;border-bottom:1px solid var(--rule)}
+.xl-tbl tbody th{background:var(--soft);color:var(--muted);font-weight:500;text-align:right}
+.xl-tbl td.xl-ans{background:var(--ans);text-align:center;font-weight:700;color:var(--warn)}
+.xl-tbl td.st-h{background:var(--accent-strong);color:#fff;font-weight:700}
+.xl-tbl td.st-h2{background:var(--solid);color:#fff;font-weight:700}
+.xl-tbl td.st-l{background:var(--accent-tint);font-weight:700}
+.xl-tbl td.st-i{font-style:italic;color:var(--muted)}
+.xl-tbl td.st-t{font-weight:700}
+.xl-tbl td.xl-wide{white-space:normal;min-width:18rem}
+.xl-tbl td.xl-giv{color:var(--given);font-weight:700}
+.xl-tbl td.st-l.xl-giv{color:var(--ink)}                     /* a number used as a label (years of a plan) */
+.xl-note{font-size:.8rem;color:var(--muted);margin:.4rem 0 .6rem}
+.xl-ex .xl-wrap{max-height:min(76vh,50rem)}
+.xl-ex .xl-sim{margin-bottom:.6rem}
+
+/* ---------- 17. Full dictionary (id slovnicek), Formulas, Sources ---------- */
+#slovnicek .tbl,#vzorce .tbl{width:var(--wide);margin-left:calc((100% - var(--wide)) / 2)}
+#slovnicek table{min-width:44rem}
+#slovnicek td:first-child{font-weight:700;min-width:10rem}
+#slovnicek td:nth-child(3){color:var(--muted)}
+#slovnicek td:last-child{font-size:.86rem}
+.sources li{font-size:.92rem;overflow-wrap:anywhere}
+
+/* ---------- 18. Footer ---------- */
+.foot{max-width:calc(var(--measure) + 2 * var(--gut));margin:0 auto;padding:1.3rem var(--gut) 2.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1.2rem;
+      border-top:1px solid var(--rule);font-size:.84rem;color:var(--muted)}
+.foot .author{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+
+/* ---------- 19. Small screens ---------- */
+@media (max-width:640px){
+  body{font-size:17px}
+  .part-nav .nv-prev,.part-nav .nv-next{flex-basis:100%;text-align:left}
+  .formula{padding-right:3.6rem}
+  .task-h{flex-wrap:wrap}
+}
+
+/* ---------- 20. Print ---------- */
+@media print{
+  @page{margin:16mm 15mm}
+  :root{--paper:#fff}
+  body{font-size:11pt;line-height:1.45}
+  .cover{background:none;color:var(--as-l);border-bottom:3px solid var(--a-l);padding:0 0 .8rem;margin-bottom:1rem}
+  .cover h1,.cover .sub,.cover .meta,.cover .kicker,.cover .author,.cover .meta a{color:var(--as-l)}
+  .cover-art,.cover::after,.part-nav,.xl-sim,.st-sim,.cx-ui,.no-print{display:none!important}
+  .part-badge,.task-h .tn,.cx-q .tn,.task-q>.tn,.xl-tag{background:none;color:var(--a-l);border:1.5px solid var(--a-l)}
+  .ch-banner{background:none;color:var(--as-l);border:2px solid var(--a-l)}
+  .ch-banner h3,.ch-kicker,.ch-sub{color:var(--as-l)}
+  thead th{background:var(--at-l);color:#000}
+  .xl-tbl td.st-h,.xl-tbl td.st-h2{background:none;color:var(--as-l);border-bottom:2px solid var(--a-l)}
+  a{color:inherit}
+  .box,.formula,.task-h,figure,tr,.way,.xl-ex,.interp,.sol-ans{break-inside:avoid}
+  h2,h3,h4,.task-h,.part{break-after:avoid}
+  .xl-static{max-height:none;overflow:visible}
+  .xl-static table{font-size:.72rem}
+  .xl-static th,.xl-static td{white-space:normal;padding:.18rem .32rem}
+  .xl-tbl td.xl-wide{min-width:0}
+  #slovnicek table,.dict table{min-width:0}
+  .xl-ex,#slovnicek .tbl,#vzorce .tbl,.dict,.wide{width:auto;margin-left:0}
+}
+/* END BOOK-CSS */
